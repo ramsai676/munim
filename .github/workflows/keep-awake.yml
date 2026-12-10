@@ -1,9 +1,9 @@
-# Pings the live demo once a day so the free Hugging Face Space does not sleep
-# (free Spaces sleep after 48 h without visitors). No third-party actions, read-only token.
+# Pings the live demo every 14 min so the free Render instance does not sleep (it sleeps after 15 min idle)
+# No third-party actions, read-only token.
 name: keep-awake
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "*/14 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
