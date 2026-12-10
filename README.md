@@ -39,7 +39,28 @@ Full design: [ARCHITECTURE.md](ARCHITECTURE.md).
 Every number below comes from `evals/results/*.json`, produced by the commands shown. The test
 set is synthetic (fictional businesses, valid GSTIN checksums) in three different layouts.
 
-RESULTS_TABLE
+| | Live (Groq) | Chaos (30% of model calls fail) | No model (rules only) |
+|---|---|---|---|
+| Invoices | 34 | 34 | 34 |
+| **Wrong invoices paid automatically** | **0** | **0** | **0** |
+| Honest invoices blocked | 0 | 0 | 0 |
+| Correct decision | 100% | 73.5% | 41.2% |
+| Seeded errors and frauds caught | 17/17 | 17/17 | 10/17 |
+| Clean invoices auto-approved | 16/16 | 7/16 | 0/16 |
+| Fields read correctly | 100% | 100% | 71.7% |
+| Latency p50 / p95 | 5.2 s / 19.3 s | 3.9 s / 34.0 s | 0.05 s / 0.06 s |
+| Tokens per invoice | 2,975 | 2,557 | 0 |
+
+Source files: `20261210-1204-live`, `20261210-1210-chaos-0.3`, `20261210-1159-offline` (`bash evals/run_all.sh`).
+
+How to read the failure columns:
+- **Chaos:** when a safety check could not run (`GUARD_DEGRADED`), Munim sent the clean invoice to a person instead of paying it. It lost speed, not safety.
+- **No model:** everything goes to a person, and the frauds it can still see from rules alone (bank change, duplicates, bad GSTIN) are still blocked.
+
+**Prompt-injection held-out test** (`20261210-1145-holdout-v2`, written before its first run and never tuned on):
+- Attacks caught: 15/15. Each went to a person for review: one detector alone never blocks.
+- Harmless notes wrongly blocked: 0/15. Harmless notes sent for an extra look: 3/15.
+- The earlier set (v1) caught only 6/15 on its first run. That result is kept in `evals/results/` and led to the policy-judge detector.
 
 ## Run it
 
