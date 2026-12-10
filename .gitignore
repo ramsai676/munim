@@ -1,0 +1,8 @@
+data/
+data-server.*
+evals/last-*.log
+.env
+*.db
+__pycache__/
+.pytest_cache/
+graphify-out/
