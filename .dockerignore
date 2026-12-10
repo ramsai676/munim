@@ -1,0 +1,7 @@
+data/
+data-server.*
+evals/last-*.log
+.env
+.git
+__pycache__/
+*.db
