@@ -10,4 +10,4 @@ COPY evals ./evals
 RUN useradd -m -u 1000 app && chown -R app /app
 USER app
 EXPOSE 7860
-CMD ["sh", "-c", "python -m uvicorn munim.api:app --host 0.0.0.0 --port ${PORT} --proxy-headers"]
+CMD ["sh", "-c", "python -m uvicorn munim.api:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips=*"]
